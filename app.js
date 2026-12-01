@@ -114,7 +114,7 @@
     dayNumber.textContent = Math.min(elapsed, 100);
 
     const day100 = new Date(start);
-    day100.setDate(day100.getDate() + 99);
+    day100.setDate(day100.getDate() + 100);
 
     const fmt = d =>
       `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
