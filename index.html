@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFF8F0">
+  <title>我们的第 100 天 · Our 100 Days</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-page="index">
+  <main class="site-shell">
+    <header class="topline"><a class="brand" href="index.html">OUR <span>♡</span> DAYS</a><button class="icon-btn" id="bgm-toggle" type="button">♫ 开启音乐</button></header>
+    <section class="hero">
+      <span class="floating-heart one">♡</span><span class="floating-heart two">✧</span>
+      <div class="hero-inner">
+        <div class="heart-mark">♡</div>
+        <div class="hero-kicker">A LITTLE CELEBRATION OF US</div>
+        <h1>和你一起的<br><em>每一天</em></h1>
+        <p class="hero-sub">把平凡的日子，收藏成闪闪发光的回忆。</p>
+        <div class="day-count"><strong id="day-number">100</strong><span> / 100 DAYS</span></div>
+        <p id="day-note" class="hero-sub">我们的第 100 天</p>
+        <div class="hero-actions" style="margin-top:26px">
+          <a class="btn" href="timeline.html">开启我们的故事 <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-date">SINCE 2026.09.16 · WITH LOVE</div>
+      </div>
+    </section>
+    <p class="footer-note">Somehow, every little thing became my favourite thing.</p>
+  </main>
+  <audio id="bgm" src="assets/bgm.mp3" preload="none"></audio>
+  <nav class="site-nav" aria-label="底部导航"><a data-page="index" href="index.html" class="active"><span class="nav-icon">♡</span>首页</a><a data-page="timeline" href="timeline.html" class=""><span class="nav-icon">✧</span>我们的故事</a><a data-page="gallery" href="gallery.html" class=""><span class="nav-icon">▧</span>照片墙</a><a data-page="letter" href="letter.html" class=""><span class="nav-icon">✉</span>情书</a></nav>
+</body></html>

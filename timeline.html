@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFF8F0">
+  <title>我们的故事 · Our 100 Days</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-page="timeline">
+  <main class="site-shell">
+    <header class="topline"><a class="brand" href="index.html">OUR <span>♡</span> DAYS</a><button class="icon-btn" id="bgm-toggle" type="button">♫ 开启音乐</button></header>
+    <section class="page-heading">
+      <div class="eyebrow">OUR LITTLE UNIVERSE</div>
+      <h1>一起创造的数字与回忆</h1>
+      <p>原来，喜欢一个人的日子可以有这么多注脚。</p>
+    </section>
+    <section aria-label="恋爱数据">
+      <div class="stats-grid" id="stats-grid"></div>
+    </section>
+    <div class="section-label">THE STORY SO FAR · 时间轴</div>
+    <section class="timeline" id="timeline-list" aria-label="我们的时间轴"></section>
+    <div class="timeline-end">TO BE CONTINUED · ♥</div>
+    <p class="footer-note">每一个小小的瞬间，都值得被认真记得。</p>
+  </main>
+  <audio id="bgm" src="assets/bgm.mp3" preload="none"></audio>
+  <nav class="site-nav" aria-label="底部导航"><a data-page="index" href="index.html" class=""><span class="nav-icon">♡</span>首页</a><a data-page="timeline" href="timeline.html" class="active"><span class="nav-icon">✧</span>我们的故事</a><a data-page="gallery" href="gallery.html" class=""><span class="nav-icon">▧</span>照片墙</a><a data-page="letter" href="letter.html" class=""><span class="nav-icon">✉</span>情书</a></nav>
+</body></html>
