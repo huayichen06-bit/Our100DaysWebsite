@@ -1,28 +1,18 @@
-OUR 100 DAYS — 本地使用说明
+OUR 100 DAYS — THREE.JS EDITION
 
-文件结构：
-- index.html / timeline.html / gallery.html / letter.html：四个页面
-- data.js：恋爱开始日期、时间轴和统计数据
-- letter.txt：情书正文（目前为空白）
-- styles.css / app.js：样式与交互
-- assets/photos/：从你上传的 ZIP 提取的照片（22 张）
+运行方式：
+1. 解压整个文件夹。
+2. 使用 VS Code 打开 Our100Days_ThreeJS 文件夹。
+3. 使用 Live Server 打开 index.html（推荐），或在该目录运行：
+   python3 -m http.server 8000
+4. 浏览器访问 http://localhost:8000/index.html
 
-如何预览：
-1. 将整个文件夹解压到电脑。
-2. 建议在文件夹目录启动本地静态服务器（因为情书页使用 fetch 读取 letter.txt）：
-   macOS / Linux：python3 -m http.server 8000
-   Windows：py -m http.server 8000
-3. 浏览器打开 http://localhost:8000/index.html
-
-如何写情书：
-用文字编辑器打开 letter.txt，写入正文并保存。支持换行，页面会逐字显示。
-不要直接双击 HTML 文件打开，否则浏览器可能阻止 fetch 读取本地 txt。
-
-如何添加背景音乐：
-把你拥有使用权的 MP3 文件命名为 bgm.mp3，放进 assets/ 文件夹。
-四个页面都共用 sessionStorage 保存音乐开关意图；页面跳转后会尝试继续播放。
-浏览器可能限制跨页面自动播放，若被拦截，在新页面再点一次音乐按钮即可。
-
-照片：
-已从上传的 ZIP 中提取 22 张照片，排除 macOS 生成的 ._ 元数据文件。
-照片以 01、02……编号存放在 assets/photos/，页面自动扫描 jpg/png/webp/gif。
+注意：
+- Three.js 从 jsDelivr CDN 加载，预览时需要联网。
+- 首页礼盒支持鼠标/触控拖动旋转，点击礼盒可播放开箱动画。
+- 情书页可点击信封画布或按钮触发打开动画。
+- 原始 data.js 中的 17 条时间轴和 6 组统计内容已保留。
+- 原 ZIP 实际没有包含 22 张照片文件（assets/photos 目录只有 macOS 元数据），所以照片页目前显示相纸占位。请把 01.jpg 至 22.jpg 放入 assets/photos/ 即可自动替换。
+- 原 ZIP 的 bgm.mp3 已移动到 assets/bgm.mp3。
+- letter.txt 原本为空，已原样保留；写入情书后刷新页面即可显示。
+- 字体使用 Google Fonts；若无法联网会回退到系统字体。
