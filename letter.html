@@ -1,24 +1,69 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f3eee6"><title>Our 100 Days</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;500&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>04 情书 · 还有一些话，想亲手交给你 · Our 100 Days</title>
+<meta name="description" content="一封写给你的信，解开丝带，打开信封。">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f3eee6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="04 情书 · Our 100 Days">
+<meta property="og:description" content="还有一些话，想亲手交给你。">
+<meta property="og:image" content="https://huayichen06-bit.github.io/Our100DaysWebsite/assets/photos/01.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f3eee6'/%3E%3Cpath d='M32 50S12 38.4 12 23.8C12 17 17.3 12 23.4 12c3.6 0 6.7 1.7 8.6 4.4C33.9 13.7 37 12 40.6 12 46.7 12 52 17 52 23.8 52 38.4 32 50 32 50z' fill='%239c6862'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-</head><body data-page="letter">
-<a class="music" id="bgm-toggle" href="#" role="button">♫ 开启音乐</a>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="letter">
+<button class="music" id="bgm-toggle" type="button" aria-pressed="false">♫ 开启音乐</button>
 <audio id="bgm" src="assets/bgm.mp3" preload="none" loop></audio>
 
 <main class="content-page letter-page">
-  <header class="page-heading"><p class="eyebrow">CHAPTER 04 · A LETTER FOR YOU</p><h1>还有一些话，<br><em>想亲手交给你。</em></h1><p>A little letter, from my heart to yours.</p></header>
+  <header class="page-heading">
+    <p class="eyebrow reveal">CHAPTER 04 · A LETTER FOR YOU</p>
+    <h1 class="reveal">还有一些话，<br><em>想亲手交给你。</em></h1>
+    <p class="sub reveal">A little letter, from my heart to yours.</p>
+  </header>
   <section class="letter-stage">
-    <div class="letter-scene"><canvas id="letter-canvas" aria-label="3D 信封和丝带"></canvas><div class="drag-hint">拖动丝带，或点击下方按钮</div></div>
-    <button class="primary" id="open-letter">解开丝带，打开信封 <span>↗</span></button>
-    <article class="letter-paper" id="letter-paper"><p class="eyebrow">MY DEAREST</p><div class="letter-content" id="letter-content">正在准备这封信……</div></article>
-    <p class="empty-letter-note" id="empty-letter-note" hidden>你的 letter.txt 目前是空白的。把写好的信放进 letter.txt，刷新页面即可显示。</p>
+    <div class="letter-scene">
+      <span class="frame-marks" aria-hidden="true"></span>
+      <canvas id="letter-canvas" tabindex="0" role="button" aria-label="3D 信封与火漆印章：拖动丝带，点击或按回车打开"></canvas>
+      <div class="scene-fallback" aria-hidden="true">
+        <svg viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="40" y="70" width="240" height="120" rx="10" fill="#f1e6da" stroke="#d8c6b3"/>
+          <path d="M40 80 L160 152 L280 80" stroke="#d8c6b3" stroke-width="2"/>
+          <rect x="150" y="70" width="20" height="120" fill="#cf8175" opacity=".9"/>
+          <circle cx="160" cy="130" r="24" fill="#b76b61"/>
+          <circle cx="160" cy="130" r="17" stroke="#e8b4a6" stroke-width="1.5" opacity=".7"/>
+        </svg>
+      </div>
+      <div class="drag-hint">拖动丝带，或点击下方按钮</div>
+    </div>
+    <button class="primary" id="open-letter" type="button">解开丝带，打开信封 <span>↗</span></button>
+    <article class="letter-paper" id="letter-paper">
+      <p class="eyebrow">MY DEAREST</p>
+      <div class="letter-content" id="letter-content" role="button" tabindex="0" aria-label="情书正文，点击展开全文"></div>
+      <div class="letter-footer">
+        <span class="letter-seal" aria-hidden="true">HYC<br>&amp;<br>CXJ</span>
+        <span class="letter-date">2026.12.25</span>
+      </div>
+    </article>
   </section>
   <div class="page-end"><a class="primary secondary" href="index.html">从头再看一次 <span>↻</span></a></div>
 </main>
-<nav class="chapter-nav"><a href="index.html">01 礼物</a><a href="timeline.html">02 时间</a><a href="gallery.html">03 照片</a><a class="active" href="letter.html">04 情书</a></nav>
-<script src="data.js"></script><script type="module" src="three-scene.js"></script><script src="app.js"></script></body></html>
+
+<nav class="chapter-nav" aria-label="章节">
+  <a href="index.html"><b>01</b> 礼物</a>
+  <a href="timeline.html"><b>02</b> 时间</a>
+  <a href="gallery.html"><b>03</b> 照片</a>
+  <a class="active" href="letter.html" aria-current="page"><b>04</b> 情书</a>
+</nav>
+<script src="data.js"></script>
+<script type="module" src="three-scene.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

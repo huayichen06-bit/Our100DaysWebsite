@@ -1,21 +1,56 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f3eee6"><title>Our 100 Days</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;500&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>03 照片 · 每一张都是舍不得忘记的瞬间 · Our 100 Days</title>
+<meta name="description" content="22 张照片，22 个舍不得忘记的瞬间。">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f3eee6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="03 照片 · Our 100 Days">
+<meta property="og:description" content="每一张照片，都是舍不得忘记的瞬间。">
+<meta property="og:image" content="https://huayichen06-bit.github.io/Our100DaysWebsite/assets/photos/01.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f3eee6'/%3E%3Cpath d='M32 50S12 38.4 12 23.8C12 17 17.3 12 23.4 12c3.6 0 6.7 1.7 8.6 4.4C33.9 13.7 37 12 40.6 12 46.7 12 52 17 52 23.8 52 38.4 32 50 32 50z' fill='%239c6862'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-</head><body data-page="gallery">
-<a class="music" id="bgm-toggle" href="#" role="button">♫ 开启音乐</a>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-page="gallery">
+<button class="music" id="bgm-toggle" type="button" aria-pressed="false">♫ 开启音乐</button>
 <audio id="bgm" src="assets/bgm.mp3" preload="none" loop></audio>
 
 <main class="content-page">
-  <header class="page-heading"><p class="eyebrow">CHAPTER 03 · LITTLE MOMENTS</p><h1>每一张照片，<br><em>都是舍不得忘记的瞬间。</em></h1><p>Collected moments, kept close to the heart.</p></header>
-  <div id="photo-notice" class="notice" hidden>当前上传的 ZIP 没有包含照片原图。请把 01.jpg 至 22.jpg 放入 assets/photos/，页面会自动显示。</div>
-  <section id="gallery-grid" class="gallery-grid"></section>
+  <header class="page-heading">
+    <p class="eyebrow reveal">CHAPTER 03 · LITTLE MOMENTS</p>
+    <h1 class="reveal">每一张照片，<br><em>都是舍不得忘记的瞬间。</em></h1>
+    <p class="sub reveal">Collected moments, kept close to the heart.</p>
+  </header>
+  <div id="photo-notice" class="notice" hidden>照片暂时没能加载出来，刷新一下再试试。</div>
+  <section id="gallery-grid" class="gallery-grid" aria-label="照片"></section>
   <div class="page-end"><a class="primary" href="letter.html">还有一份礼物 <span>→</span></a></div>
 </main>
-<div class="lightbox" id="lightbox" aria-hidden="true"><button id="lightbox-close" class="close">×</button><button id="lightbox-prev" class="prev">‹</button><img id="lightbox-image" alt=""><button id="lightbox-next" class="next">›</button></div>
-<nav class="chapter-nav"><a href="index.html">01 礼物</a><a href="timeline.html">02 时间</a><a class="active" href="gallery.html">03 照片</a><a href="letter.html">04 情书</a></nav>
-<script src="data.js"></script><script src="app.js"></script></body></html>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="照片查看" aria-hidden="true">
+  <button class="lb-btn lb-close" id="lightbox-close" type="button" aria-label="关闭">×</button>
+  <button class="lb-btn lb-prev" id="lightbox-prev" type="button" aria-label="上一张">‹</button>
+  <figure class="lightbox-frame">
+    <img id="lightbox-image" alt="">
+    <figcaption class="lightbox-caption" id="lightbox-caption"></figcaption>
+  </figure>
+  <button class="lb-btn lb-next" id="lightbox-next" type="button" aria-label="下一张">›</button>
+  <div class="lightbox-counter" id="lightbox-counter"></div>
+</div>
+
+<nav class="chapter-nav" aria-label="章节">
+  <a href="index.html"><b>01</b> 礼物</a>
+  <a href="timeline.html"><b>02</b> 时间</a>
+  <a class="active" href="gallery.html" aria-current="page"><b>03</b> 照片</a>
+  <a href="letter.html"><b>04</b> 情书</a>
+</nav>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

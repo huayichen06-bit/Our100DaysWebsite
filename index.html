@@ -1,29 +1,72 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f3eee6"><title>Our 100 Days</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;500&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>一份珍藏了 100 天的礼物 · Our 100 Days</title>
+<meta name="description" content="SEPTEMBER 16 — DECEMBER 25。一份珍藏了 100 天的礼物，送给最特别的你。">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f3eee6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="一份珍藏了 100 天的礼物 · Our 100 Days">
+<meta property="og:description" content="Some moments deserve to be kept forever. SEPTEMBER 16 — DECEMBER 25.">
+<meta property="og:image" content="https://huayichen06-bit.github.io/Our100DaysWebsite/assets/photos/01.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f3eee6'/%3E%3Cpath d='M32 50S12 38.4 12 23.8C12 17 17.3 12 23.4 12c3.6 0 6.7 1.7 8.6 4.4C33.9 13.7 37 12 40.6 12 46.7 12 52 17 52 23.8 52 38.4 32 50 32 50z' fill='%239c6862'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-</head><body data-page="home">
-<a class="music" id="bgm-toggle" href="#" role="button">♫ 开启音乐</a>
+<script>document.documentElement.classList.add('js');</script>
+<noscript><style>.cover{display:none}</style></noscript>
+</head>
+<body data-page="home">
+<button class="music" id="bgm-toggle" type="button" aria-pressed="false">♫ 开启音乐</button>
 <audio id="bgm" src="assets/bgm.mp3" preload="none" loop></audio>
+
+<div class="cover" id="cover">
+  <div class="cover-card">
+    <span class="frame-marks cover-marks" aria-hidden="true"></span>
+    <p class="eyebrow">A GIFT FOR YOU · 2026</p>
+    <p class="cover-to">TO: 你</p>
+    <div class="cover-seal" aria-hidden="true"><span>HYC</span><i>&amp;</i><span>CXJ</span></div>
+    <h2 class="cover-title">一份珍藏了<br><em>100 天的礼物</em></h2>
+    <p class="cover-date">SEPTEMBER 16 — DECEMBER 25</p>
+    <button class="primary" id="unseal" type="button">拆开礼物 <span>↗</span></button>
+  </div>
+</div>
 
 <main class="hero">
   <div class="hero-copy">
-    <p class="eyebrow">A GIFT FOR YOU · 2026</p>
-    <h1>一份珍藏了<br><em>100 天的礼物</em></h1>
-    <p class="lead">Some moments deserve to be kept forever.</p>
-    <p class="micro">SEPTEMBER 16 — DECEMBER 25</p>
-    <a class="primary" href="timeline.html">打开我们的礼物 <span>↗</span></a>
-    <p class="dayline"><span id="day-number">100</span> DAYS TOGETHER <span id="day-note"></span></p>
+    <p class="eyebrow reveal">A GIFT FOR YOU · 2026</p>
+    <h1 class="reveal">一份珍藏了<br><em>100 天的礼物</em></h1>
+    <p class="lead reveal">Some moments deserve to be kept forever.</p>
+    <p class="micro reveal">SEPTEMBER 16 — DECEMBER 25</p>
+    <a class="primary reveal" href="timeline.html">打开我们的礼物 <span>↗</span></a>
+    <p class="dayline reveal"><span id="day-number">--</span><span class="daylabel">DAYS TOGETHER</span><span id="day-note"></span></p>
   </div>
   <div class="scene-wrap">
-    <canvas id="gift-canvas" aria-label="可交互的 3D 礼盒"></canvas>
+    <span class="frame-marks" aria-hidden="true"></span>
+    <canvas id="gift-canvas" tabindex="0" role="button" aria-label="可交互的 3D 礼盒：拖动旋转，点击或按回车打开"></canvas>
+    <div class="scene-fallback" aria-hidden="true">
+      <svg viewBox="0 0 320 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="160" cy="262" rx="108" ry="16" fill="#e3d5c4" opacity=".55"/>
+        <rect x="74" y="128" width="172" height="118" rx="10" fill="#efe3d6" stroke="#d8c6b3"/>
+        <rect x="62" y="102" width="196" height="40" rx="10" fill="#f7eee3" stroke="#d8c6b3"/>
+        <rect x="146" y="102" width="28" height="144" fill="#cf8175" opacity=".9"/>
+        <rect x="62" y="114" width="196" height="14" fill="#cf8175" opacity=".9"/>
+        <ellipse cx="122" cy="86" rx="34" ry="20" fill="#d98e80" stroke="#b96a5e"/>
+        <ellipse cx="198" cy="86" rx="34" ry="20" fill="#d98e80" stroke="#b96a5e"/>
+        <circle cx="160" cy="92" r="12" fill="#c4735f"/>
+        <path d="M150 100 C142 130 136 160 140 190" stroke="#d98e80" stroke-width="9" stroke-linecap="round"/>
+        <path d="M170 100 C178 130 184 160 180 190" stroke="#d98e80" stroke-width="9" stroke-linecap="round"/>
+      </svg>
+    </div>
     <div class="scene-hint">拖动旋转礼盒 · 点击礼盒打开</div>
   </div>
-  <div class="hero-footer">A LITTLE WORLD MADE OF US <span>01 / 04</span></div>
+  <div class="hero-footer"><span>A LITTLE WORLD MADE OF US</span><span>01 — 礼物</span></div>
 </main>
-<script src="data.js"></script><script type="module" src="three-scene.js"></script><script src="app.js"></script>
-</body></html>
+<script src="data.js"></script>
+<script type="module" src="three-scene.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
